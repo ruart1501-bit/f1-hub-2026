@@ -24,7 +24,7 @@ h1{font-size:clamp(28px,7vw,46px);line-height:1.02;margin:7px 0 10px;letter-spac
 .screen .symbol{font-size:30px;margin-bottom:8px}.screen strong{color:#f3f5f9;font-size:14px}.screen p{font-size:12px;max-width:260px;margin:5px 0 12px}
 .small-link{color:#ff7771;text-decoration:none;font-size:12px;font-weight:800}
 .panel-body{padding:12px}.muted{color:var(--muted);font-size:12px}
-.timing{width:100%;border-collapse:collapse;font-size:12px}.timing th{text-align:left;color:var(--muted);font-weight:650;padding:7px 5px;border-bottom:1px solid var(--line)}.timing td{padding:8px 5px;border-bottom:1px solid #252d3a}.timing tr:last-child td{border:0}.pos{color:#ff7771;font-weight:850}
+.filters{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0}.filters label{display:grid;gap:4px;color:var(--muted);font-size:11px;font-weight:700}.filters select{width:100%;min-width:0;background:#0d121b;color:var(--white);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px}.timing{width:100%;border-collapse:collapse;font-size:12px}.timing th{text-align:left;color:var(--muted);font-weight:650;padding:7px 5px;border-bottom:1px solid var(--line)}.timing td{padding:8px 5px;border-bottom:1px solid #252d3a}.timing tr:last-child td{border:0}.pos{color:#ff7771;font-weight:850}
 .track{width:100%;max-width:290px;height:120px}.track path{fill:none;stroke:#e10600;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.track .inner{stroke:#5a6576;stroke-width:2}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.tool{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;text-align:left;color:var(--white);text-decoration:none}.tool b{display:block;font-size:13px}.tool span{font-size:11px;color:var(--muted)}
 footer{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0c1018f2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:11px 6px calc(11px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}footer a{color:#c3cad5;text-decoration:none;font-size:12px;font-weight:700}
@@ -43,7 +43,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0c1018f2;bor
 <section class="layout one" id="layout">
 <article class="panel"><div class="panel-head"><span>01 / MAIN FEED</span><span class="tag">VIDEO SLOT</span></div><div class="screen"><div class="symbol">▶</div><strong>Главная трансляция</strong><p>Здесь будет доступный для встраивания видеопоток. Трансляция F1 TV открывается отдельно.</p><a class="small-link" href="https://www.f1tv.com/" target="_blank" rel="noopener">Открыть F1 TV ↗</a></div></article>
 <article class="panel"><div class="panel-head"><span>02 / ONBOARD</span><span class="tag">VIDEO SLOT</span></div><div class="screen"><div class="symbol">◉</div><strong>Камера пилота</strong><p>Слот для onboard-видео из разрешённого источника.</p><a class="small-link" href="https://www.f1tv.com/" target="_blank" rel="noopener">F1 TV ↗</a></div></article>
-<article class="panel"><div class="panel-head"><span>03 / TIMING</span><span class="tag">OPENF1 DATA</span></div><div class="panel-body"><p class="muted" id="data-status" aria-live="polite">Загружаю опубликованные результаты…</p><p class="muted" id="session-name">Сессия не выбрана</p><table class="timing"><thead><tr><th>POS</th><th>DRIVER</th><th>GAP</th></tr></thead><tbody id="timing-rows"><tr><td colspan="3" class="muted">Загрузка…</td></tr></tbody></table><button class="action" id="refresh-data" type="button" style="margin-top:12px;width:100%">Обновить данные</button><p class="muted" id="updated-at" style="margin-bottom:0">—</p></div></article>
+<article class="panel"><div class="panel-head"><span>03 / TIMING</span><span class="tag">OPENF1 DATA</span></div><div class="panel-body"><p class="muted" id="data-status" aria-live="polite">Загружаю список этапов…</p><div class="filters"><label>ГРАН-ПРИ<select id="meeting-select" disabled><option>Загрузка этапов…</option></select></label><label>СЕССИЯ<select id="session-select" disabled><option>Сначала выбери этап</option></select></label></div><p class="muted" id="session-name">Сессия не выбрана</p><table class="timing"><thead><tr><th>POS</th><th>DRIVER</th><th>GAP</th></tr></thead><tbody id="timing-rows"><tr><td colspan="3" class="muted">Загрузка…</td></tr></tbody></table><button class="action" id="refresh-data" type="button" style="margin-top:12px;width:100%">Обновить данные</button><p class="muted" id="updated-at" style="margin-bottom:0">—</p></div></article>
 <article class="panel"><div class="panel-head"><span>04 / TRACK MAP</span><span class="tag">PREVIEW</span></div><div class="panel-body" style="display:grid;place-items:center"><svg class="track" viewBox="0 0 320 150" aria-label="Декоративная схема трассы"><path d="M56 104 L42 72 Q36 50 62 43 L105 30 Q128 22 145 38 L167 57 Q184 70 205 54 L237 29 Q262 13 277 39 L286 72 Q291 91 267 101 L226 119 Q201 131 180 111 L153 87 Q132 69 112 89 L91 113 Q72 130 56 104Z"/><path class="inner" d="M56 104 L42 72 Q36 50 62 43 L105 30 Q128 22 145 38 L167 57 Q184 70 205 54 L237 29 Q262 13 277 39 L286 72 Q291 91 267 101 L226 119 Q201 131 180 111 L153 87 Q132 69 112 89 L91 113 Q72 130 56 104Z"/></svg><p class="muted">Схематичный макет, не карта текущей гонки.</p></div></article>
 </section>
 <div class="tools"><a class="tool" href="https://www.f1tv.com/" target="_blank" rel="noopener"><b>↗ F1 TV</b><span>Официальная трансляция</span></a><a class="tool" href="results.html"><b>▤ Результаты</b><span>Классификации сезона</span></a><a class="tool" href="calendar.html"><b>▦ Календарь</b><span>Этапы чемпионата</span></a><a class="tool" href="circuits.html"><b>⌁ Трассы</b><span>Характеристики автодромов</span></a></div>
@@ -52,35 +52,30 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0c1018f2;bor
 <script>
 const layout=document.getElementById('layout');const buttons=[...document.querySelectorAll('[data-layout]')];buttons.forEach(button=>button.addEventListener('click',()=>{layout.className='layout '+button.dataset.layout;buttons.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});}));
 const API='https://api.openf1.org/v1';
-const statusEl=document.getElementById('data-status'),sessionEl=document.getElementById('session-name'),rowsEl=document.getElementById('timing-rows'),updatedEl=document.getElementById('updated-at'),refreshBtn=document.getElementById('refresh-data');
+const statusEl=document.getElementById('data-status'),sessionEl=document.getElementById('session-name'),rowsEl=document.getElementById('timing-rows'),updatedEl=document.getElementById('updated-at'),refreshBtn=document.getElementById('refresh-data'),meetingSelect=document.getElementById('meeting-select'),sessionSelect=document.getElementById('session-select');
+let allSessions=[];
 function gapText(value){if(value===null||value===undefined||value==='')return '—';if(typeof value==='string')return value;return value===0?'LEADER':'+'+Number(value).toFixed(3)+'s';}
 function safeText(value){return String(value??'—').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 async function get(path){const response=await fetch(API+path,{headers:{'accept':'application/json'}});if(!response.ok)throw new Error('OpenF1 ответил '+response.status);return response.json();}
+function sessionsForMeeting(){return allSessions.filter(s=>String(s.meeting_key)===meetingSelect.value).sort((a,b)=>new Date(a.date_start)-new Date(b.date_start));}
+function fillSessions(preferredKey){const list=sessionsForMeeting();sessionSelect.innerHTML=list.map(s=>'<option value="'+safeText(s.session_key)+'">'+safeText(s.session_name||s.session_type||'Сессия')+'</option>').join('');sessionSelect.disabled=!list.length;if(preferredKey&&list.some(s=>String(s.session_key)===String(preferredKey)))sessionSelect.value=String(preferredKey);else{const race=list.find(s=>String(s.session_type||'').toLowerCase()==='race');sessionSelect.value=String((race||list[list.length-1]||{}).session_key??'');}}
 async function loadTiming(){
+ if(!sessionSelect.value){statusEl.textContent='Выбери доступную сессию.';return;}
  refreshBtn.disabled=true;refreshBtn.textContent='Загружаю…';statusEl.textContent='Запрашиваю данные OpenF1…';
  try{
-  const sessions=await get('/sessions?year=2026');
-  if(!Array.isArray(sessions)||!sessions.length)throw new Error('Для сезона 2026 пока нет опубликованных сессий в OpenF1.');
-  const races=sessions.filter(s=>String(s.session_type||'').toLowerCase()==='race'&&!s.is_cancelled);
-  const candidates=(races.length?races:sessions.filter(s=>!s.is_cancelled)).sort((a,b)=>new Date(b.date_start)-new Date(a.date_start));
-  const session=candidates[0];if(!session)throw new Error('Не удалось найти доступную сессию.');
+  const session=allSessions.find(s=>String(s.session_key)===sessionSelect.value);if(!session)throw new Error('Сессия не найдена.');
   sessionEl.textContent=(session.meeting_name||'Гран-при')+' · '+(session.session_name||session.session_type||'Сессия')+' · '+new Date(session.date_start).toLocaleDateString('ru-RU');
-  const [drivers,results]=await Promise.all([
-   get('/drivers?session_key='+encodeURIComponent(session.session_key)),
-   get('/session_result?session_key='+encodeURIComponent(session.session_key))
-  ]);
+  const [drivers,results]=await Promise.all([get('/drivers?session_key='+encodeURIComponent(session.session_key)),get('/session_result?session_key='+encodeURIComponent(session.session_key))]);
   const driverMap=new Map((drivers||[]).map(d=>[Number(d.driver_number),d]));
   const classified=(results||[]).slice().sort((a,b)=>(a.position??999)-(b.position??999));
   if(!classified.length){rowsEl.innerHTML='<tr><td colspan="3" class="muted">Результаты этой сессии ещё не опубликованы.</td></tr>';statusEl.textContent='Сессия найдена, итоговая классификация ещё недоступна.';}
-  else{
-   rowsEl.innerHTML=classified.map(item=>{const d=driverMap.get(Number(item.driver_number))||{};const name=d.name_acronym||d.broadcast_name||('#'+item.driver_number);return '<tr><td class="pos">'+safeText(item.position??'—')+'</td><td>'+safeText(name)+'</td><td>'+safeText(gapText(item.gap_to_leader))+'</td></tr>';}).join('');
-   statusEl.textContent='Получены реальные опубликованные результаты · архивный снимок';
-  }
+  else{rowsEl.innerHTML=classified.map(item=>{const d=driverMap.get(Number(item.driver_number))||{};const name=d.name_acronym||d.broadcast_name||('#'+item.driver_number);return '<tr><td class="pos">'+safeText(item.position??'—')+'</td><td>'+safeText(name)+'</td><td>'+safeText(gapText(item.gap_to_leader))+'</td></tr>';}).join('');statusEl.textContent='Получены опубликованные результаты · архивный снимок';}
   updatedEl.textContent='Обновлено: '+new Date().toLocaleTimeString('ru-RU')+' · источник: OpenF1';
  }catch(error){statusEl.textContent='Не удалось загрузить данные: '+error.message;rowsEl.innerHTML='<tr><td colspan="3" class="muted">Проверь интернет и нажми «Обновить данные».</td></tr>';sessionEl.textContent='Данные сессии недоступны';updatedEl.textContent='Источник: OpenF1 API';}
  finally{refreshBtn.disabled=false;refreshBtn.textContent='Обновить данные';}
 }
-refreshBtn.addEventListener('click',loadTiming);loadTiming();
+async function initTiming(){try{allSessions=await get('/sessions?year=2026');allSessions=allSessions.filter(s=>!s.is_cancelled&&s.meeting_key!==undefined);if(!allSessions.length)throw new Error('Для сезона 2026 пока нет опубликованных сессий.');const meetings=[...new Map(allSessions.map(s=>[String(s.meeting_key),s])).values()].sort((a,b)=>new Date(a.date_start)-new Date(b.date_start));meetingSelect.innerHTML=meetings.map(m=>'<option value="'+safeText(m.meeting_key)+'">'+safeText(m.meeting_name||'Гран-при')+'</option>').join('');meetingSelect.disabled=false;const latest=meetings[meetings.length-1];meetingSelect.value=String(latest.meeting_key);fillSessions();sessionSelect.disabled=false;await loadTiming();}catch(error){statusEl.textContent='Не удалось загрузить список этапов: '+error.message;rowsEl.innerHTML='<tr><td colspan="3" class="muted">Проверь интернет и попробуй снова.</td></tr>';refreshBtn.disabled=false;}}
+meetingSelect.addEventListener('change',()=>{fillSessions();loadTiming();});sessionSelect.addEventListener('change',loadTiming);refreshBtn.addEventListener('click',loadTiming);initTiming();
 </script>
 </body>
 </html>
