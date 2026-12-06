@@ -73,6 +73,17 @@ footer{background:rgba(8,12,19,.96);border-top-color:#263244}
   .screen{min-height:155px}
 }
 
+
+.track-map-body{display:grid;gap:10px}
+.track-map-frame{width:100%;min-height:180px;display:grid;place-items:center;padding:12px;border:1px solid #263447;border-radius:11px;background:radial-gradient(ellipse at center,#1b2635,#0a1018 75%);overflow:hidden}
+.track-map-frame img{display:block;width:100%;height:230px;object-fit:contain}
+.track-map-placeholder{display:grid;justify-items:center;gap:8px;text-align:center;padding:24px 12px}
+.track-map-placeholder strong{color:var(--white);font-size:14px}
+.track-map-icon{font-size:42px;line-height:1;color:var(--red)}
+.track-map-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.track-map-caption strong{font-size:13px}
+#track-info-link{justify-self:start}
+
 </style>
 </head>
 <body>
@@ -87,7 +98,7 @@ footer{background:rgba(8,12,19,.96);border-top-color:#263244}
 <article class="panel"><div class="panel-head"><span>01 / MAIN FEED</span><span class="tag">VIDEO SLOT</span></div><div class="screen"><div class="symbol">▶</div><strong>Главная трансляция</strong><p>Здесь будет доступный для встраивания видеопоток. Трансляция F1 TV открывается отдельно.</p><a class="small-link" href="https://www.f1tv.com/" target="_blank" rel="noopener">Открыть F1 TV ↗</a></div></article>
 <article class="panel"><div class="panel-head"><span>02 / ONBOARD</span><span class="tag">VIDEO SLOT</span></div><div class="screen"><div class="symbol">◉</div><strong>Камера пилота</strong><p>Слот для onboard-видео из разрешённого источника.</p><a class="small-link" href="https://www.f1tv.com/" target="_blank" rel="noopener">F1 TV ↗</a></div></article>
 <article class="panel"><div class="panel-head"><span>03 / TIMING</span><span class="tag">OPENF1 DATA</span></div><div class="panel-body"><p class="muted" id="data-status" aria-live="polite">Загружаю список этапов…</p><div class="filters"><label>ГРАН-ПРИ<select id="meeting-select" disabled><option>Загрузка этапов…</option></select></label><label>СЕССИЯ<select id="session-select" disabled><option>Сначала выбери этап</option></select></label></div><p class="muted" id="session-name">Сессия не выбрана</p><table class="timing"><thead><tr><th>POS</th><th>DRIVER</th><th>GAP</th></tr></thead><tbody id="timing-rows"><tr><td colspan="3" class="muted">Загрузка…</td></tr></tbody></table><button class="action" id="refresh-data" type="button" style="margin-top:12px;width:100%">Обновить данные</button><p class="muted" id="updated-at" style="margin-bottom:0">—</p></div></article>
-<article class="panel"><div class="panel-head"><span>04 / TRACK MAP</span><span class="tag">PREVIEW</span></div><div class="panel-body" style="display:grid;place-items:center"><svg class="track" viewBox="0 0 320 150" aria-label="Декоративная схема трассы"><path d="M56 104 L42 72 Q36 50 62 43 L105 30 Q128 22 145 38 L167 57 Q184 70 205 54 L237 29 Q262 13 277 39 L286 72 Q291 91 267 101 L226 119 Q201 131 180 111 L153 87 Q132 69 112 89 L91 113 Q72 130 56 104Z"/><path class="inner" d="M56 104 L42 72 Q36 50 62 43 L105 30 Q128 22 145 38 L167 57 Q184 70 205 54 L237 29 Q262 13 277 39 L286 72 Q291 91 267 101 L226 119 Q201 131 180 111 L153 87 Q132 69 112 89 L91 113 Q72 130 56 104Z"/></svg><p class="muted">Схематичный макет, не карта текущей гонки.</p></div></article>
+<article class="panel"><div class="panel-head"><span>04 / TRACK MAP</span><span class="tag" id="track-tag">CIRCUIT</span></div><div class="panel-body track-map-body"><div class="track-map-frame" id="track-map-frame"><div class="track-map-placeholder"><span class="track-map-icon">⌁</span><strong>Схема автодрома</strong><span class="muted">Выбери Гран-при для загрузки карты</span></div></div><div class="track-map-caption"><strong id="track-map-name">Трасса не выбрана</strong><span class="muted" id="track-map-location">—</span></div><a class="small-link" id="track-info-link" href="#" target="_blank" rel="noopener" hidden>Подробная информация о трассе ↗</a></div></article>
 </section>
 <div class="tools"><a class="tool" href="https://www.f1tv.com/" target="_blank" rel="noopener"><b>↗ F1 TV</b><span>Официальная трансляция</span></a><a class="tool" href="results.html"><b>▤ Результаты</b><span>Классификации сезона</span></a><a class="tool" href="calendar.html"><b>▦ Календарь</b><span>Этапы чемпионата</span></a><a class="tool" href="circuits.html"><b>⌁ Трассы</b><span>Характеристики автодромов</span></a></div>
 </main>
@@ -100,6 +111,33 @@ let allSessions=[];
 function gapText(value){if(value===null||value===undefined||value==='')return '—';if(typeof value==='string')return value;return value===0?'LEADER':'+'+Number(value).toFixed(3)+'s';}
 function safeText(value){return String(value??'—').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 async function get(path){const response=await fetch(API+path,{headers:{'accept':'application/json'}});if(!response.ok)throw new Error('OpenF1 ответил '+response.status);return response.json();}
+
+const trackFrame=document.getElementById('track-map-frame');
+const trackName=document.getElementById('track-map-name');
+const trackLocation=document.getElementById('track-map-location');
+const trackTag=document.getElementById('track-tag');
+const trackInfoLink=document.getElementById('track-info-link');
+function setTrackMap(meeting){
+ const title=meeting?.circuit_short_name||meeting?.meeting_name||'Трасса';
+ trackName.textContent=title;
+ trackLocation.textContent=[meeting?.location,meeting?.country_name].filter(Boolean).join(' · ')||'Местоположение не указано';
+ trackTag.textContent=meeting?.circuit_key?'CIRCUIT #'+meeting.circuit_key:'CIRCUIT';
+ const raw=meeting?.circuit_image;
+ let safeUrl='';
+ try{const u=new URL(raw);if(u.protocol==='https:'&&u.hostname==='media.formula1.com')safeUrl=u.href;}catch(e){}
+ if(safeUrl){
+  const img=document.createElement('img');img.src=safeUrl;img.alt='Схема трассы '+title;img.loading='lazy';
+  img.onerror=()=>{trackFrame.innerHTML='<div class="track-map-placeholder"><span class="track-map-icon">⌁</span><strong>Изображение трассы недоступно</strong><span class="muted">Попробуй выбрать другой этап</span></div>';};
+  trackFrame.replaceChildren(img);
+ }else{
+  trackFrame.innerHTML='<div class="track-map-placeholder"><span class="track-map-icon">⌁</span><strong>Схема пока недоступна</strong><span class="muted">Для этого этапа API не предоставил изображение</span></div>';
+ }
+ const info=meeting?.circuit_info_url;
+ let safeInfo='';
+ try{const u=new URL(info);if(u.protocol==='https:'&&u.hostname==='api.multiviewer.app')safeInfo=u.href;}catch(e){}
+ if(safeInfo){trackInfoLink.href=safeInfo;trackInfoLink.hidden=false;}else{trackInfoLink.hidden=true;trackInfoLink.removeAttribute('href');}
+}
+
 function sessionsForMeeting(){return allSessions.filter(s=>String(s.meeting_key)===meetingSelect.value).sort((a,b)=>new Date(a.date_start)-new Date(b.date_start));}
 function fillSessions(preferredKey){const list=sessionsForMeeting();sessionSelect.innerHTML=list.map(s=>'<option value="'+safeText(s.session_key)+'">'+safeText(s.session_name||s.session_type||'Сессия')+'</option>').join('');sessionSelect.disabled=!list.length;if(preferredKey&&list.some(s=>String(s.session_key)===String(preferredKey)))sessionSelect.value=String(preferredKey);else{const race=list.find(s=>String(s.session_type||'').toLowerCase()==='race');sessionSelect.value=String((race||list[list.length-1]||{}).session_key??'');}}
 async function loadTiming(){
@@ -117,8 +155,8 @@ async function loadTiming(){
  }catch(error){statusEl.textContent='Не удалось загрузить данные: '+error.message;rowsEl.innerHTML='<tr><td colspan="3" class="muted">Проверь интернет и нажми «Обновить данные».</td></tr>';sessionEl.textContent='Данные сессии недоступны';updatedEl.textContent='Источник: OpenF1 API';}
  finally{refreshBtn.disabled=false;refreshBtn.textContent='Обновить данные';}
 }
-async function initTiming(){try{const [sessionData,meetingData]=await Promise.all([get('/sessions?year=2026'),get('/meetings?year=2026')]);allSessions=sessionData.filter(s=>!s.is_cancelled&&s.meeting_key!==undefined);if(!allSessions.length)throw new Error('Для сезона 2026 пока нет опубликованных сессий.');const sessionKeys=new Set(allSessions.map(s=>String(s.meeting_key)));const meetings=meetingData.filter(m=>sessionKeys.has(String(m.meeting_key))&&!m.is_cancelled).sort((a,b)=>new Date(a.date_start)-new Date(b.date_start));if(!meetings.length)throw new Error('Не удалось получить названия этапов из OpenF1.');meetingSelect.innerHTML=meetings.map(m=>'<option value="'+safeText(m.meeting_key)+'">'+safeText(m.meeting_name||m.circuit_short_name||m.location||m.country_name||('Этап '+m.meeting_key))+'</option>').join('');meetingSelect.disabled=false;const latest=meetings[meetings.length-1];meetingSelect.value=String(latest.meeting_key);fillSessions();sessionSelect.disabled=false;await loadTiming();}catch(error){statusEl.textContent='Не удалось загрузить список этапов: '+error.message;rowsEl.innerHTML='<tr><td colspan="3" class="muted">Проверь интернет и попробуй снова.</td></tr>';refreshBtn.disabled=false;}}
-meetingSelect.addEventListener('change',()=>{fillSessions();loadTiming();});sessionSelect.addEventListener('change',loadTiming);refreshBtn.addEventListener('click',loadTiming);initTiming();
+async function initTiming(){try{const [sessionData,meetingData]=await Promise.all([get('/sessions?year=2026'),get('/meetings?year=2026')]);allSessions=sessionData.filter(s=>!s.is_cancelled&&s.meeting_key!==undefined);if(!allSessions.length)throw new Error('Для сезона 2026 пока нет опубликованных сессий.');const sessionKeys=new Set(allSessions.map(s=>String(s.meeting_key)));const meetings=meetingData.filter(m=>sessionKeys.has(String(m.meeting_key))&&!m.is_cancelled).sort((a,b)=>new Date(a.date_start)-new Date(b.date_start));if(!meetings.length)throw new Error('Не удалось получить названия этапов из OpenF1.');window.meetingList=meetings;meetingSelect.innerHTML=meetings.map(m=>'<option value="'+safeText(m.meeting_key)+'">'+safeText(m.meeting_name||m.circuit_short_name||m.location||m.country_name||('Этап '+m.meeting_key))+'</option>').join('');meetingSelect.disabled=false;const latest=meetings[meetings.length-1];meetingSelect.value=String(latest.meeting_key);setTrackMap(latest);fillSessions();sessionSelect.disabled=false;await loadTiming();}catch(error){statusEl.textContent='Не удалось загрузить список этапов: '+error.message;rowsEl.innerHTML='<tr><td colspan="3" class="muted">Проверь интернет и попробуй снова.</td></tr>';refreshBtn.disabled=false;}}
+meetingSelect.addEventListener('change',()=>{const meeting=window.meetingList?.find(m=>String(m.meeting_key)===meetingSelect.value);setTrackMap(meeting);fillSessions();loadTiming();});sessionSelect.addEventListener('change',loadTiming);refreshBtn.addEventListener('click',loadTiming);initTiming();
 </script>
 </body>
 </html>
