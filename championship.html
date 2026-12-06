@@ -20,6 +20,39 @@ table{width:100%;border-collapse:collapse;min-width:0;width:100%;table-layout:fi
 .note{color:var(--muted);font-size:11px;line-height:1.5;margin:12px 2px}.source{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12px;color:#ff7973}
 footer{color:#727b8c;font-size:11px;text-align:center;padding:26px 8px 0;border-top:1px solid var(--line);margin-top:30px}
 @media(max-width:600px){.shell{padding:0 12px 30px}.hero{padding:16px}.champs{gap:7px}.champ{padding:10px}.champ b{font-size:15px}.champ strong{font-size:11px}.tabs button{flex:1;padding:10px 8px;font-size:13px}table{font-size:11px}th{font-size:9px;letter-spacing:.3px}td,th{padding:9px 5px;overflow-wrap:anywhere}#drivers table th:nth-child(1),#drivers table td:nth-child(1){width:34px}#drivers table th:nth-child(2),#drivers table td:nth-child(2){width:38%}#drivers table th:nth-child(3),#drivers table td:nth-child(3){width:31%}#drivers table th:nth-child(4),#drivers table td:nth-child(4){width:48px}#teams table th:nth-child(1),#teams table td:nth-child(1){width:34px}#teams table th:nth-child(3),#teams table td:nth-child(3){width:58px}.table-wrap{overflow:visible}}
+
+/* F1 HUB unified visual refresh */
+:root{--bg:#080a0f;--panel:#131923;--panel2:#1a2230;--red:#e10600;--muted:#a3adbd;--line:#293343;--white:#f5f7fb;--accent-soft:#351715}
+body{background:radial-gradient(ellipse at 50% -18%,#252b38 0%,#0b0e15 44%,var(--bg) 78%) fixed;color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.01em}
+.shell{max-width:1160px}
+header{position:sticky;top:0;z-index:20;background:rgba(8,10,15,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(120,137,160,.2)}
+.brand{font-size:26px;letter-spacing:-1.4px}
+.season,.tag,.pill{background:var(--accent-soft);border:1px solid rgba(225,6,0,.32);color:#ff8580;border-radius:999px;padding:6px 11px;letter-spacing:.06em}
+.hero{background:linear-gradient(118deg,rgba(31,39,53,.98),rgba(17,22,32,.98) 62%,rgba(54,17,17,.92));border:1px solid #394355;border-radius:22px;box-shadow:0 18px 48px rgba(0,0,0,.22);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--red);opacity:.9}
+.hero>*{position:relative}
+h1{letter-spacing:-.045em;font-weight:900}
+h2{letter-spacing:-.025em}
+.eyebrow{letter-spacing:.16em;color:#ff716b}
+.card,.stat,.champ,.race,.item,.table-wrap{border-color:rgba(120,137,160,.22);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.card,.stat,.champ,.race,.item{background:linear-gradient(145deg,#161d29,#111721);transition:border-color .18s ease,transform .18s ease,background .18s ease}
+a.card:hover,.item:hover{border-color:rgba(225,6,0,.58);transform:translateY(-2px)}
+.btn,.actions .btn{border-radius:11px;transition:filter .18s ease,transform .18s ease}
+.btn:hover,.toggle:hover{filter:brightness(1.12)}
+.btn:active,.toggle:active{transform:scale(.985)}
+button{cursor:pointer}
+.tabs button{border-radius:999px;transition:background .18s ease,border-color .18s ease}
+table th{background:#111824}
+table tr:hover td{background:rgba(255,255,255,.025)}
+.toggle{border-radius:11px;background:#202a39;border-color:#354154}
+footer{border-color:rgba(120,137,160,.18)}
+.back{color:#ff817b}
+.bottom{background:rgba(8,10,15,.92);backdrop-filter:blur(18px);border-top:1px solid rgba(120,137,160,.22)}
+.bottom a,.bottom button{transition:color .18s ease,background .18s ease}
+.bottom .active,.bottom a:hover{color:#fff;background:#301716}
+@media(max-width:650px){.hero{border-radius:18px}.card,.race{border-radius:14px}.bottom{padding-top:7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body><div class="shell">
