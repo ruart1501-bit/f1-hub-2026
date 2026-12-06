@@ -32,8 +32,8 @@ footer{text-align:center;color:#727b8c;font-size:11px;padding:25px 0}
 const drivers=[
 ["kimi-antonelli","Kimi Antonelli","Mercedes",442,1,"#00d2be",10,7,18],
 ["max-verstappen","Max Verstappen","Red Bull Racing",341,2,"#3671c6",5,3,14],
-["george-russell","George Russell","Mercedes",292,3,"#00d2be",3,6,9],
-["lando-norris","Lando Norris","McLaren",286,4,"#ff8000",3,4,7],
+["george-russell","George Russell","Mercedes",294,3,"#00d2be",3,6,9],
+["lando-norris","Lando Norris","McLaren",284,4,"#ff8000",3,4,7],
 ["lewis-hamilton","Lewis Hamilton","Ferrari",283,5,"#e8002d",1,1,7],
 ["charles-leclerc","Charles Leclerc","Ferrari",262,6,"#e8002d",1,0,6],
 ["oscar-piastri","Oscar Piastri","McLaren",200,7,"#ff8000",0,0,5],
@@ -70,7 +70,17 @@ document.getElementById("poles").textContent=d[7];
 document.getElementById("podiums").textContent=d[8];
 document.getElementById("rank").textContent=d[4]===1?"Чемпион мира":"Итоговое место: "+d[4];
 document.getElementById("portraitInitials").textContent=initials;
-if(d[0]==="kimi-antonelli"){const img=document.getElementById("portraitImage");img.src="https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/mercedes/andant01/2026mercedesandant01right.webp";img.hidden=false;document.getElementById("portraitInitials").hidden=true;}
+const portraits={
+"k​​imi-antonelli":"https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/mercedes/andant01/2026mercedesandant01right.webp",
+"max-verstappen":"https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/redbullracing/maxver01/2026redbullracingmaxver01right.webp",
+"george-russell":"https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/mercedes/georus01/2026mercedesgeorus01right.webp",
+"lando-norris":"https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/mclaren/lannor01/2026mclarenlannor01right.webp",
+"lewis-hamilton":"https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/ferrari/lewham01/2026ferrarilewham01right.webp",
+"charles-leclerc":"https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/ferrari/chalec01/2026ferrarichalec01right.webp",
+"oscar-piastri":"https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/mclaren/oscpia01/2026mclarenoscpia01right.webp",
+"isack-hadjar":"https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/redbullracing/isahad01/2026redbullracingisahad01right.webp"
+};
+if(portraits[d[0]]){const img=document.getElementById("portraitImage");img.src=portraits[d[0]];img.hidden=false;document.getElementById("portraitInitials").hidden=true;}
 document.getElementById("profile").style.setProperty("--teamTint",d[5]);
 document.getElementById("description").textContent=d[1]+" завершил сезон 2026 на "+d[4]+"-м месте, набрав "+d[3]+" очков. За сезон: "+d[6]+" побед, "+d[7]+" поул(ов) и "+d[8]+" подиум(ов). Команда: "+d[2]+".";
 
