@@ -84,6 +84,18 @@ footer{background:rgba(8,12,19,.96);border-top-color:#263244}
 .track-map-caption strong{font-size:13px}
 #track-info-link{justify-self:start}
 
+
+.track-map-frame.live-map{padding:8px;min-height:220px}
+.track-map-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.track-map-svg .route{fill:none;stroke:#8d9db3;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.82}
+.track-map-svg .route-glow{fill:none;stroke:#e10600;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.track-map-svg .car-dot{stroke:#080d14;stroke-width:3}
+.track-map-svg .car-label{font:700 17px system-ui,sans-serif;fill:#f4f6fb;paint-order:stroke;stroke:#080d14;stroke-width:4px;stroke-linejoin:round}
+.track-map-legend{display:flex;gap:7px;flex-wrap:wrap}
+.track-map-legend span{font-size:10px;color:#c5cfdd;background:#151e2b;border:1px solid #29374a;padding:4px 7px;border-radius:20px}
+.track-map-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.track-map-state{font-size:11px;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -138,6 +150,48 @@ function setTrackMap(meeting){
  if(safeInfo){trackInfoLink.href=safeInfo;trackInfoLink.hidden=false;}else{trackInfoLink.hidden=true;trackInfoLink.removeAttribute('href');}
 }
 
+
+function svgEsc(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function renderCarMap(points,drivers){
+ if(!points?.length){trackFrame.classList.remove('live-map');return false;}
+ const valid=points.filter(p=>Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.y)));
+ if(valid.length<2){trackFrame.classList.remove('live-map');return false;}
+ const xs=valid.map(p=>Number(p.x)),ys=valid.map(p=>Number(p.y));
+ const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+ const spanX=Math.max(1,maxX-minX),spanY=Math.max(1,maxY-minY);
+ const pad=52, width=800,height=440, scale=Math.min((width-pad*2)/spanX,(height-pad*2)/spanY);
+ const offsetX=(width-spanX*scale)/2,offsetY=(height-spanY*scale)/2;
+ const project=p=>({x:offsetX+(Number(p.x)-minX)*scale,y:height-(offsetY+(Number(p.y)-minY)*scale)});
+ const driverMap=new Map((drivers||[]).map(d=>[Number(d.driver_number),d]));
+ const groups=new Map();
+ valid.sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(p=>{const key=Number(p.driver_number);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);});
+ const paths=[];const dots=[];const legend=[];
+ groups.forEach((samples,num)=>{
+  const d=driverMap.get(num)||{};const color=/^[0-9a-f]{6}$/i.test(d.team_colour||'')?'#'+d.team_colour:'#e10600';
+  const coords=samples.map(p=>project(p));if(coords.length>1){const pointsAttr=coords.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');paths.push('<polyline class="route" points="'+pointsAttr+'"/>');}
+  const last=coords[coords.length-1];const label=svgEsc(d.name_acronym||('#'+num));
+  dots.push('<circle class="car-dot" cx="'+last.x.toFixed(1)+'" cy="'+last.y.toFixed(1)+'" r="9" fill="'+color+'"/><text class="car-label" x="'+(last.x+13).toFixed(1)+'" y="'+(last.y-12).toFixed(1)+'">'+label+'</text>');
+  legend.push('<span><i style="background:'+color+'"></i>'+label+'</span>');
+ });
+ if(!dots.length){trackFrame.classList.remove('live-map');return false;}
+ trackFrame.classList.add('live-map');
+ trackFrame.innerHTML='<svg class="track-map-svg" viewBox="0 0 800 440" role="img" aria-label="Траектории и последние известные позиции пилотов"><defs><filter id="routeGlow"><feGaussianBlur stdDeviation="3"/></filter></defs>'+paths.join('')+dots.join('')+'</svg><div class="track-map-legend">'+legend.join('')+'</div>';
+ trackTag.textContent='ARCHIVE POSITIONS';
+ return true;
+}
+async function loadCarPositions(session,drivers){
+ const end=new Date(session.date_end);const start=new Date(end.getTime()-180000);
+ if(!Number.isFinite(end.getTime())){trackLocation.textContent='Нет временного диапазона сессии';return;}
+ trackLocation.textContent='Загружаю архивные координаты пилотов…';
+ const query='?session_key='+encodeURIComponent(session.session_key)+'&date>='+encodeURIComponent(start.toISOString())+'&date<='+encodeURIComponent(end.toISOString());
+ try{
+  const points=await get('/location'+query);
+  const ok=renderCarMap(points,drivers);
+  if(ok){const latest=points.reduce((a,b)=>new Date(a.date)>new Date(b.date)?a:b);trackLocation.textContent='Архивные позиции · последние данные '+new Date(latest.date).toLocaleTimeString('ru-RU');}
+  else{trackLocation.textContent='Для этого временного отрезка координаты не опубликованы';}
+ }catch(error){trackLocation.textContent='Координаты недоступны: '+error.message;}
+}
+
 function sessionsForMeeting(){return allSessions.filter(s=>String(s.meeting_key)===meetingSelect.value).sort((a,b)=>new Date(a.date_start)-new Date(b.date_start));}
 function fillSessions(preferredKey){const list=sessionsForMeeting();sessionSelect.innerHTML=list.map(s=>'<option value="'+safeText(s.session_key)+'">'+safeText(s.session_name||s.session_type||'Сессия')+'</option>').join('');sessionSelect.disabled=!list.length;if(preferredKey&&list.some(s=>String(s.session_key)===String(preferredKey)))sessionSelect.value=String(preferredKey);else{const race=list.find(s=>String(s.session_type||'').toLowerCase()==='race');sessionSelect.value=String((race||list[list.length-1]||{}).session_key??'');}}
 async function loadTiming(){
@@ -147,6 +201,7 @@ async function loadTiming(){
   const session=allSessions.find(s=>String(s.session_key)===sessionSelect.value);if(!session)throw new Error('Сессия не найдена.');
   sessionEl.textContent=(session.meeting_name||'Гран-при')+' · '+(session.session_name||session.session_type||'Сессия')+' · '+new Date(session.date_start).toLocaleDateString('ru-RU');
   const [drivers,results]=await Promise.all([get('/drivers?session_key='+encodeURIComponent(session.session_key)),get('/session_result?session_key='+encodeURIComponent(session.session_key))]);
+  await loadCarPositions(session,drivers);
   const driverMap=new Map((drivers||[]).map(d=>[Number(d.driver_number),d]));
   const classified=(results||[]).slice().sort((a,b)=>(a.position??999)-(b.position??999));
   if(!classified.length){rowsEl.innerHTML='<tr><td colspan="3" class="muted">Результаты этой сессии ещё не опубликованы.</td></tr>';statusEl.textContent='Сессия найдена, итоговая классификация ещё недоступна.';}
