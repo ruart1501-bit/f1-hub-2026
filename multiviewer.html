@@ -38,12 +38,12 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0c1018f2;bor
 <div class="eyebrow">Personal race control</div>
 <h1>MULTI<span style="color:#e10600">VIEW</span></h1>
 <p class="intro">Твой гоночный экран: трансляция, onboard, тайминг и карта в одном адаптивном интерфейсе.</p>
-<div class="notice"><b>Важно:</b> видеоплеер F1 TV нельзя встроить сюда без разрешённой F1 интеграции. Эта версия — рабочая оболочка; видео и реальные данные пока не подключены. Не вводи пароль F1 TV на этой странице.</div>
+<div class="notice"><b>Видео F1 TV:</b> официальный плеер остаётся на сайте F1 TV — его нельзя встроить без разрешения. Ниже подключены реальные опубликованные результаты через OpenF1. Это архивный снимок последней доступной сессии, не live-трансляция. Пароль F1 TV здесь не вводи.</div>
 <div class="toolbar"><strong>РАСКЛАДКА ЭКРАНА</strong><div class="switches" role="group" aria-label="Количество окон"><button class="active" data-layout="one" aria-pressed="true">1</button><button data-layout="two" aria-pressed="false">2</button><button data-layout="four" aria-pressed="false">4</button></div></div>
 <section class="layout one" id="layout">
 <article class="panel"><div class="panel-head"><span>01 / MAIN FEED</span><span class="tag">VIDEO SLOT</span></div><div class="screen"><div class="symbol">▶</div><strong>Главная трансляция</strong><p>Здесь будет доступный для встраивания видеопоток. Трансляция F1 TV открывается отдельно.</p><a class="small-link" href="https://www.f1tv.com/" target="_blank" rel="noopener">Открыть F1 TV ↗</a></div></article>
 <article class="panel"><div class="panel-head"><span>02 / ONBOARD</span><span class="tag">VIDEO SLOT</span></div><div class="screen"><div class="symbol">◉</div><strong>Камера пилота</strong><p>Слот для onboard-видео из разрешённого источника.</p><a class="small-link" href="https://www.f1tv.com/" target="_blank" rel="noopener">F1 TV ↗</a></div></article>
-<article class="panel"><div class="panel-head"><span>03 / LIVE TIMING</span><span class="tag">DEMO DATA</span></div><div class="panel-body"><p class="muted">Пример оформления — это не текущие позиции и не live-данные.</p><table class="timing"><thead><tr><th>POS</th><th>DRIVER</th><th>GAP</th></tr></thead><tbody><tr><td class="pos">01</td><td>VER</td><td>—</td></tr><tr><td class="pos">02</td><td>NOR</td><td>+1.284</td></tr><tr><td class="pos">03</td><td>LEC</td><td>+2.016</td></tr><tr><td class="pos">04</td><td>PIA</td><td>+3.407</td></tr><tr><td class="pos">05</td><td>HAM</td><td>+4.092</td></tr></tbody></table></div></article>
+<article class="panel"><div class="panel-head"><span>03 / TIMING</span><span class="tag">OPENF1 DATA</span></div><div class="panel-body"><p class="muted" id="data-status" aria-live="polite">Загружаю опубликованные результаты…</p><p class="muted" id="session-name">Сессия не выбрана</p><table class="timing"><thead><tr><th>POS</th><th>DRIVER</th><th>GAP</th></tr></thead><tbody id="timing-rows"><tr><td colspan="3" class="muted">Загрузка…</td></tr></tbody></table><button class="action" id="refresh-data" type="button" style="margin-top:12px;width:100%">Обновить данные</button><p class="muted" id="updated-at" style="margin-bottom:0">—</p></div></article>
 <article class="panel"><div class="panel-head"><span>04 / TRACK MAP</span><span class="tag">PREVIEW</span></div><div class="panel-body" style="display:grid;place-items:center"><svg class="track" viewBox="0 0 320 150" aria-label="Декоративная схема трассы"><path d="M56 104 L42 72 Q36 50 62 43 L105 30 Q128 22 145 38 L167 57 Q184 70 205 54 L237 29 Q262 13 277 39 L286 72 Q291 91 267 101 L226 119 Q201 131 180 111 L153 87 Q132 69 112 89 L91 113 Q72 130 56 104Z"/><path class="inner" d="M56 104 L42 72 Q36 50 62 43 L105 30 Q128 22 145 38 L167 57 Q184 70 205 54 L237 29 Q262 13 277 39 L286 72 Q291 91 267 101 L226 119 Q201 131 180 111 L153 87 Q132 69 112 89 L91 113 Q72 130 56 104Z"/></svg><p class="muted">Схематичный макет, не карта текущей гонки.</p></div></article>
 </section>
 <div class="tools"><a class="tool" href="https://www.f1tv.com/" target="_blank" rel="noopener"><b>↗ F1 TV</b><span>Официальная трансляция</span></a><a class="tool" href="results.html"><b>▤ Результаты</b><span>Классификации сезона</span></a><a class="tool" href="calendar.html"><b>▦ Календарь</b><span>Этапы чемпионата</span></a><a class="tool" href="circuits.html"><b>⌁ Трассы</b><span>Характеристики автодромов</span></a></div>
@@ -51,6 +51,36 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0c1018f2;bor
 <footer><a href="index.html">Главная</a><a href="championship.html">Чемпионат</a><a href="calendar.html">Календарь</a><a href="multiviewer.html">Multiview</a></footer>
 <script>
 const layout=document.getElementById('layout');const buttons=[...document.querySelectorAll('[data-layout]')];buttons.forEach(button=>button.addEventListener('click',()=>{layout.className='layout '+button.dataset.layout;buttons.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});}));
+const API='https://api.openf1.org/v1';
+const statusEl=document.getElementById('data-status'),sessionEl=document.getElementById('session-name'),rowsEl=document.getElementById('timing-rows'),updatedEl=document.getElementById('updated-at'),refreshBtn=document.getElementById('refresh-data');
+function gapText(value){if(value===null||value===undefined||value==='')return '—';if(typeof value==='string')return value;return value===0?'LEADER':'+'+Number(value).toFixed(3)+'s';}
+function safeText(value){return String(value??'—').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+async function get(path){const response=await fetch(API+path,{headers:{'accept':'application/json'}});if(!response.ok)throw new Error('OpenF1 ответил '+response.status);return response.json();}
+async function loadTiming(){
+ refreshBtn.disabled=true;refreshBtn.textContent='Загружаю…';statusEl.textContent='Запрашиваю данные OpenF1…';
+ try{
+  const sessions=await get('/sessions?year=2026');
+  if(!Array.isArray(sessions)||!sessions.length)throw new Error('Для сезона 2026 пока нет опубликованных сессий в OpenF1.');
+  const races=sessions.filter(s=>String(s.session_type||'').toLowerCase()==='race'&&!s.is_cancelled);
+  const candidates=(races.length?races:sessions.filter(s=>!s.is_cancelled)).sort((a,b)=>new Date(b.date_start)-new Date(a.date_start));
+  const session=candidates[0];if(!session)throw new Error('Не удалось найти доступную сессию.');
+  sessionEl.textContent=(session.meeting_name||'Гран-при')+' · '+(session.session_name||session.session_type||'Сессия')+' · '+new Date(session.date_start).toLocaleDateString('ru-RU');
+  const [drivers,results]=await Promise.all([
+   get('/drivers?session_key='+encodeURIComponent(session.session_key)),
+   get('/session_result?session_key='+encodeURIComponent(session.session_key))
+  ]);
+  const driverMap=new Map((drivers||[]).map(d=>[Number(d.driver_number),d]));
+  const classified=(results||[]).slice().sort((a,b)=>(a.position??999)-(b.position??999));
+  if(!classified.length){rowsEl.innerHTML='<tr><td colspan="3" class="muted">Результаты этой сессии ещё не опубликованы.</td></tr>';statusEl.textContent='Сессия найдена, итоговая классификация ещё недоступна.';}
+  else{
+   rowsEl.innerHTML=classified.map(item=>{const d=driverMap.get(Number(item.driver_number))||{};const name=d.name_acronym||d.broadcast_name||('#'+item.driver_number);return '<tr><td class="pos">'+safeText(item.position??'—')+'</td><td>'+safeText(name)+'</td><td>'+safeText(gapText(item.gap_to_leader))+'</td></tr>';}).join('');
+   statusEl.textContent='Получены реальные опубликованные результаты · архивный снимок';
+  }
+  updatedEl.textContent='Обновлено: '+new Date().toLocaleTimeString('ru-RU')+' · источник: OpenF1';
+ }catch(error){statusEl.textContent='Не удалось загрузить данные: '+error.message;rowsEl.innerHTML='<tr><td colspan="3" class="muted">Проверь интернет и нажми «Обновить данные».</td></tr>';sessionEl.textContent='Данные сессии недоступны';updatedEl.textContent='Источник: OpenF1 API';}
+ finally{refreshBtn.disabled=false;refreshBtn.textContent='Обновить данные';}
+}
+refreshBtn.addEventListener('click',loadTiming);loadTiming();
 </script>
 </body>
 </html>
