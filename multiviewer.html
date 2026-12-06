@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090b10">
-<title>F1 HUB MULTIVIEW</title>
+<title>F1 HUB Desktop — MultiViewer</title>
 <style>
 :root{color-scheme:dark;--bg:#090b10;--panel:#141923;--panel2:#1b2230;--line:#293243;--red:#e10600;--muted:#9ba6b7;--white:#f5f7fb}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#29202a 0,transparent 45%),var(--bg);color:var(--white);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:82px}
@@ -30,13 +30,56 @@ h1{font-size:clamp(28px,7vw,46px);line-height:1.02;margin:7px 0 10px;letter-spac
 footer{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0c1018f2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:11px 6px calc(11px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}footer a{color:#c3cad5;text-decoration:none;font-size:12px;font-weight:700}
 @media(min-width:760px){main{padding:30px 24px}.layout{gap:14px}.screen{min-height:220px}.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){.layout{grid-template-columns:1fr}.layout.four{grid-template-columns:repeat(2,minmax(0,1fr))}.layout.four .panel-head{font-size:11px;padding:9px}.layout.four .screen{aspect-ratio:1.18}.layout.four .screen p{display:none}.layout.four .screen .symbol{font-size:23px}.layout.four .screen strong{font-size:12px}}
+
+/* F1 HUB unified visual refresh */
+:root{--bg:#070a10;--panel:#101722;--panel2:#172131;--line:#263447;--red:#e10600;--muted:#9ba9bc;--white:#f4f6fb}
+body{background:radial-gradient(ellipse at 50% -18%,#25202b 0,transparent 48%),linear-gradient(180deg,#090d15,#070a10 65%);letter-spacing:.005em}
+header{padding:14px clamp(14px,3vw,34px);background:rgba(7,10,16,.92);border-bottom-color:#263244}
+.brand{font-size:15px;letter-spacing:.11em}.brand:before{content:"";display:inline-block;width:4px;height:19px;background:var(--red);margin-right:9px;vertical-align:-4px;border-radius:4px}
+main{width:min(1440px,100%);padding:clamp(18px,3vw,34px)}
+.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--red)}
+h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.055em}
+.intro{font-size:14px;max-width:760px}
+.notice{border-color:#56302f;background:linear-gradient(110deg,rgba(65,26,25,.75),rgba(22,18,23,.9));box-shadow:inset 3px 0 var(--red)}
+.toolbar{margin-top:24px}.toolbar strong{letter-spacing:.09em;font-size:12px}
+.switches{border-radius:10px;background:#0b111a}.switches button{min-width:40px}
+.panel{background:linear-gradient(145deg,rgba(20,29,42,.98),rgba(11,16,24,.98));border-color:#29374a;border-radius:13px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.panel-head{padding:12px 14px;letter-spacing:.055em;font-size:12px}
+.tag{border:1px solid rgba(225,6,0,.25);background:rgba(225,6,0,.12);color:#ff918b}
+.screen{background:radial-gradient(ellipse at 50% 35%,#263246,#0b111a 74%);min-height:180px}
+.screen .symbol{color:#ff514b}
+.action{box-shadow:0 5px 16px rgba(225,6,0,.18);transition:transform .18s ease,filter .18s ease}
+.action:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.tool{transition:border-color .18s ease,transform .18s ease;background:linear-gradient(145deg,#141d2a,#0e141e)}
+.tool:hover{border-color:#a33b39;transform:translateY(-2px)}
+.timing th{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.timing td{font-variant-numeric:tabular-nums}
+.timing tr:first-child td{background:rgba(225,6,0,.055)}
+.track path{stroke:#e10600}
+footer{background:rgba(8,12,19,.96);border-top-color:#263244}
+@media(min-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(310px,.92fr);align-items:stretch;gap:14px}
+  .layout .panel:nth-child(3){grid-column:3;grid-row:1/3}
+  .layout .panel:nth-child(4){grid-column:1/3}
+  .layout .panel:nth-child(1) .screen,.layout .panel:nth-child(2) .screen{min-height:230px}
+  .layout.one{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(310px,.92fr)}
+  .layout.one .panel:nth-child(3){grid-column:3;grid-row:1/3}
+  .layout.one .panel:nth-child(4){grid-column:1/3}
+}
+@media(max-width:600px){
+  main{padding:18px 12px}
+  .notice{font-size:12px}
+  .panel-head{padding:10px 11px}
+  .screen{min-height:155px}
+}
+
 </style>
 </head>
 <body>
-<header><div class="brand">F1 <b>HUB</b> / MULTIVIEW</div><a href="index.html">← На главную</a></header>
+<header><div class="brand">F1 <b>HUB</b> DESKTOP <span style="color:#7f8da1;font-weight:650;font-size:10px;letter-spacing:.16em"> / MULTIVIEW</span></div><a href="index.html">← На главную</a></header>
 <main>
-<div class="eyebrow">Personal race control</div>
-<h1>MULTI<span style="color:#e10600">VIEW</span></h1>
+<div class="eyebrow">PROFESSIONAL RACE CONTROL</div>
+<h1>F1 HUB <span style="color:#e10600">MULTIVIEW</span></h1>
 <p class="intro">Твой гоночный экран: трансляция, onboard, тайминг и карта в одном адаптивном интерфейсе.</p>
 <div class="notice"><b>Видео F1 TV:</b> официальный плеер остаётся на сайте F1 TV — его нельзя встроить без разрешения. Ниже подключены реальные опубликованные результаты через OpenF1. Это архивный снимок последней доступной сессии, не live-трансляция. Пароль F1 TV здесь не вводи.</div>
 <div class="toolbar"><strong>РАСКЛАДКА ЭКРАНА</strong><div class="switches" role="group" aria-label="Количество окон"><button class="active" data-layout="one" aria-pressed="true">1</button><button data-layout="two" aria-pressed="false">2</button><button data-layout="four" aria-pressed="false">4</button></div></div>
