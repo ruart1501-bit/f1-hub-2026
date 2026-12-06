@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10"><meta name="description" content="F1 HUB 2026 — фанатский центр Формулы 1: пилоты, команды, аналитика и F1 TV.">
+<title>F1 HUB 2026</title>
+<style>
+:root{--bg:#090b10;--panel:#141821;--panel2:#1b202b;--red:#e10600;--muted:#9ba3b4;--line:#282e3a;--white:#f7f8fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,a{font:inherit}a{color:inherit;text-decoration:none}.shell{max-width:1120px;margin:auto;padding:0 18px 100px}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b10ed;backdrop-filter:blur(16px);z-index:5}
+.brand{font-size:25px;font-weight:1000;letter-spacing:-1.5px}.brand span{color:var(--red)}.season{background:#251313;color:#ff6b66;border:1px solid #5b211f;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:900}
+main{padding-top:24px}.eyebrow{color:#ff625d;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.hero{background:linear-gradient(115deg,#1c202b 0%,#11151d 58%,#280e0e 100%);border:1px solid #303543;border-radius:22px;padding:26px;overflow:hidden;position:relative}
+.hero:after{content:"F1";position:absolute;right:10px;bottom:-48px;font-size:190px;font-weight:1000;color:#ffffff08;font-style:italic;pointer-events:none}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.02;letter-spacing:-2px;margin:10px 0 12px;max-width:650px}
+.hero p{color:#b4bac7;max-width:560px;margin:0 0 20px}.actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:10px;font-weight:850;border:1px solid var(--line);background:#222835;color:white;cursor:pointer}
+.btn.primary{background:var(--red);border-color:var(--red)}.btn:hover{filter:brightness(1.12)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 30px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;font-weight:800}.stat strong{font-size:25px;display:block;margin-top:4px}
+.section{margin:30px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}
+h2{font-size:22px;margin:0;letter-spacing:-.5px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.driver{display:flex;align-items:center;gap:12px}.rank{font-size:21px;color:var(--red);font-weight:1000;width:25px}.driver strong{display:block}.driver small{color:var(--muted);font-size:11px}.pts{margin-left:auto;color:#cbd0da;font-weight:800;font-size:12px}
+.team-dot{width:4px;height:40px;border-radius:8px;background:var(--red)}
+.notice{background:#211b11;border:1px solid #59451f;color:#f2d69a;padding:11px 13px;border-radius:10px;font-size:12px;margin-bottom:12px}
+.metric{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}.metric span{color:#c7ccd6}.metric b{color:#fff}
+.tabs{display:flex;gap:8px;overflow:auto;padding:14px 0 5px;scrollbar-width:none}.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#c5cad4;padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px}.tabs button.active{background:var(--red);border-color:var(--red);color:white}
+.page{display:none}.page.active{display:block}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:1px;padding:10px;border-bottom:1px solid var(--line)}.table td{padding:13px 10px;border-bottom:1px solid var(--line)}.table tr:last-child td{border:0}
+.pill{font-size:10px;color:#ff7772;background:#351716;padding:4px 7px;border-radius:6px;font-weight:900}
+.tvbox{background:linear-gradient(135deg,#251010,#171b25);border:1px solid #4a2525;border-radius:18px;padding:22px}
+footer{color:#727b8c;font-size:11px;text-align:center;padding:30px 10px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0c0f16f2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(18px);z-index:10}
+.bottom button{background:transparent;border:0;color:#8992a2;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 12px;border-radius:10px;min-width:65px}.bottom button span{font-size:18px}.bottom button.active{color:#fff;background:#291413}
+@media(min-width:760px){.bottom{display:none}.shell{padding-bottom:35px}.tabs{display:flex}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.hero{padding:21px}.hero:after{font-size:130px;bottom:-30px}.table{font-size:12px}.table th,.table td{padding:10px 6px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="#" aria-label="F1 Hub home">F1 <span>HUB</span></a><div class="season">SEASON 2026</div></header>
+<main>
+<nav class="tabs" aria-label="Разделы">
+<button class="active" data-page="home">Главная</button><button data-page="standings">Пилоты</button><button data-page="analytics">Аналитика</button><button data-page="tv">F1 TV</button>
+</nav>
+<section id="home" class="page active">
+<div class="hero"><div class="eyebrow">The paddock in your pocket</div><h1>Всё о Формуле 1.<br><span style="color:#ff3b35">В одном месте.</span></h1><p>Пилоты, команды, гоночная аналитика и быстрый переход к официальному F1 TV — в удобном формате для телефона.</p><div class="actions"><button class="btn primary" onclick="showPage('standings')">Таблица пилотов ↗</button><button class="btn" onclick="showPage('analytics')">Смотреть аналитику</button></div></div>
+<div class="stats"><div class="stat"><small>СЕЗОН</small><strong>2026</strong></div><div class="stat"><small>ЧЕМПИОНАТ</small><strong>F1</strong></div><div class="stat"><small>РАЗДЕЛЫ</small><strong>04</strong></div><div class="stat"><small>РЕЖИМ</small><strong>LIVE*</strong></div></div>
+<div class="section"><div class="section-head"><div><h2>В центре внимания</h2><div class="sub">Твой быстрый доступ к паддоку</div></div><span class="pill">FAN HUB</span></div><div class="grid">
+<div class="card"><div class="eyebrow">01 / Drivers</div><h2 style="margin:8px 0">Пилоты</h2><div class="sub">Составы и таблица чемпионата</div></div>
+<div class="card"><div class="eyebrow">02 / Data</div><h2 style="margin:8px 0">Аналитика</h2><div class="sub">Темп, шины и стратегия</div></div>
+<div class="card"><div class="eyebrow">03 / Watch</div><h2 style="margin:8px 0">F1 TV</h2><div class="sub">Официальная платформа трансляций</div></div></div></div>
+</section>
+<section id="standings" class="page">
+<div class="section-head"><div><div class="eyebrow">2026 championship</div><h2>Пилоты</h2><div class="sub">Демонстрационный список — не официальный рейтинг</div></div></div>
+<div class="notice">Данные ниже — макет интерфейса. Реальные очки и позиции сезона 2026 пока не подключены.</div>
+<div class="card" style="overflow:auto"><table class="table"><thead><tr><th>POS</th><th>ПИЛОТ</th><th>КОМАНДА</th><th>ОЧКИ</th></tr></thead><tbody>
+<tr><td>01</td><td><b>Max Verstappen</b></td><td>Red Bull</td><td>—</td></tr><tr><td>02</td><td><b>Lando Norris</b></td><td>McLaren</td><td>—</td></tr><tr><td>03</td><td><b>Charles Leclerc</b></td><td>Ferrari</td><td>—</td></tr><tr><td>04</td><td><b>Oscar Piastri</b></td><td>McLaren</td><td>—</td></tr><tr><td>05</td><td><b>Lewis Hamilton</b></td><td>Ferrari</td><td>—</td></tr><tr><td>06</td><td><b>George Russell</b></td><td>Mercedes</td><td>—</td></tr></tbody></table></div>
+</section>
+<section id="analytics" class="page">
+<div class="section-head"><div><div class="eyebrow">Race intelligence</div><h2>Продвинутая аналитика</h2><div class="sub">Инструменты для разбора гоночного уик-энда</div></div></div>
+<div class="notice">Показаны категории аналитики. Графики и телеметрия появятся после подключения источника данных.</div>
+<div class="grid">
+<div class="card"><div class="eyebrow">01 / Pace</div><h2 style="margin:8px 0">Темп круга</h2><div class="metric"><span>Квалификационный темп</span><b>—</b></div><div class="metric"><span>Гоночный темп</span><b>—</b></div><div class="metric"><span>Сектора</span><b>—</b></div></div>
+<div class="card"><div class="eyebrow">02 / Tyres</div><h2 style="margin:8px 0">Шины</h2><div class="metric"><span>Деградация</span><b>—</b></div><div class="metric"><span>Длина стинта</span><b>—</b></div><div class="metric"><span>Составы</span><b>—</b></div></div>
+<div class="card"><div class="eyebrow">03 / Strategy</div><h2 style="margin:8px 0">Стратегия</h2><div class="metric"><span>Пит-стопы</span><b>—</b></div><div class="metric"><span>Андеркат / оверкат</span><b>—</b></div><div class="metric"><span>Safety Car</span><b>—</b></div></div>
+</div></section>
+<section id="tv" class="page">
+<div class="section-head"><div><div class="eyebrow">Watch the race</div><h2>F1 TV</h2><div class="sub">Официальный сервис Formula 1</div></div></div>
+<div class="tvbox"><div class="eyebrow">Lights out</div><h2 style="font-size:30px;margin:8px 0">Каждый момент гонки.</h2><p style="color:#b5bac5">Открой официальный F1 TV для просмотра доступных трансляций, onboard-камер и архивов. Для части контента нужна подписка; доступность зависит от страны.</p><a class="btn primary" href="https://www.f1tv.com/" target="_blank" rel="noopener">Открыть F1 TV ↗</a></div>
+</section>
+<footer>F1 HUB — независимый фанатский проект. Не связан с Formula 1®, FIA или командами. *Live-данные не подключены.</footer>
+</main></div>
+<nav class="bottom" aria-label="Нижняя навигация"><button class="active" data-page="home"><span>⌂</span>Главная</button><button data-page="standings"><span>🏁</span>Пилоты</button><button data-page="analytics"><span>▥</span>Аналитика</button><button data-page="tv"><span>▶</span>F1 TV</button></nav>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+</script>
+</body></html>
