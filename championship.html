@@ -16,10 +16,10 @@ h1{font-size:clamp(34px,7vw,54px);line-height:1.04;letter-spacing:-2px;margin:9p
 .champs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.champ{background:#0d1119;border:1px solid var(--line);border-radius:13px;padding:14px}.champ small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.champ b{font-size:20px}.champ strong{display:block;color:#ff6b66;font-size:13px;margin-top:3px}
 .tabs{display:flex;gap:8px;margin:18px 0 12px}.tabs button{border:1px solid var(--line);background:var(--panel);color:#c5cad4;padding:10px 16px;border-radius:999px;font-weight:850}.tabs button.active{background:var(--red);border-color:var(--red);color:white}
 .panel{display:none}.panel.active{display:block}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
-table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:1px;padding:12px 11px;background:#10141c}td{padding:12px 11px;border-top:1px solid var(--line)}td:first-child{color:#ff6964;font-weight:900;width:55px}td:last-child,th:last-child{text-align:right;font-weight:900}.team{display:flex;align-items:center;gap:9px}.stripe{width:4px;height:24px;border-radius:5px;background:var(--c)}
+table{width:100%;border-collapse:collapse;min-width:0;width:100%;table-layout:fixed;font-size:13px}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:1px;padding:12px 11px;background:#10141c}td{padding:12px 11px;border-top:1px solid var(--line)}td:first-child{color:#ff6964;font-weight:900;width:55px}td:last-child,th:last-child{text-align:right;font-weight:900}.team{display:flex;align-items:center;gap:9px}.stripe{width:4px;height:24px;border-radius:5px;background:var(--c)}
 .note{color:var(--muted);font-size:11px;line-height:1.5;margin:12px 2px}.source{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12px;color:#ff7973}
 footer{color:#727b8c;font-size:11px;text-align:center;padding:26px 8px 0;border-top:1px solid var(--line);margin-top:30px}
-@media(max-width:600px){.shell{padding:0 14px 35px}.hero{padding:19px}.champs{gap:8px}.champ b{font-size:17px}.tabs button{flex:1;padding:10px 8px;font-size:13px}table{font-size:12px}td,th{padding:10px 8px}}
+@media(max-width:600px){.shell{padding:0 12px 30px}.hero{padding:16px}.champs{gap:7px}.champ{padding:10px}.champ b{font-size:15px}.champ strong{font-size:11px}.tabs button{flex:1;padding:10px 8px;font-size:13px}table{font-size:11px}th{font-size:9px;letter-spacing:.3px}td,th{padding:9px 5px;overflow-wrap:anywhere}#drivers table th:nth-child(1),#drivers table td:nth-child(1){width:34px}#drivers table th:nth-child(2),#drivers table td:nth-child(2){width:38%}#drivers table th:nth-child(3),#drivers table td:nth-child(3){width:31%}#drivers table th:nth-child(4),#drivers table td:nth-child(4){width:48px}#teams table th:nth-child(1),#teams table td:nth-child(1){width:34px}#teams table th:nth-child(3),#teams table td:nth-child(3){width:58px}.table-wrap{overflow:visible}}
 </style>
 </head>
 <body><div class="shell">
@@ -27,13 +27,13 @@ footer{color:#727b8c;font-size:11px;text-align:center;padding:26px 8px 0;border-
 <main>
 <a class="back" href="index.html">← На главную</a>
 <section class="hero"><div class="eyebrow">2026 world championship · final</div><h1>Чемпионат <span style="color:var(--red)">2026</span></h1><p class="lead">Итоговые таблицы после Гран-при Абу-Даби — заключительного этапа сезона.</p>
-<div class="champs"><div class="champ"><small>Чемпион мира</small><b>Kimi Antonelli</b><strong>442 очка · Mercedes</strong></div><div class="champ"><small>Кубок конструкторов</small><b>Mercedes</b><strong>734 очка</strong></div></div></section>
+<div class="champs"><div class="champ"><small>Чемпион мира</small><b>Kimi Antonelli</b><strong>442 очка · Mercedes</strong></div><div class="champ"><small>Кубок конструкторов</small><b>Mercedes</b><strong>736 очков</strong></div></div></section>
 <div class="tabs"><button class="active" data-tab="drivers">Пилоты</button><button data-tab="teams">Команды</button></div>
 <section class="panel active" id="drivers"><div class="table-wrap"><table><thead><tr><th>ПОЗ.</th><th>ПИЛОТ</th><th>КОМАНДА</th><th>ОЧКИ</th></tr></thead><tbody>
 <tr><td>1</td><td><b>Kimi Antonelli</b></td><td>Mercedes</td><td>442</td></tr>
 <tr><td>2</td><td><b>Max Verstappen</b></td><td>Red Bull Racing</td><td>341</td></tr>
-<tr><td>3</td><td><b>George Russell</b></td><td>Mercedes</td><td>292</td></tr>
-<tr><td>4</td><td><b>Lando Norris</b></td><td>McLaren</td><td>286</td></tr>
+<tr><td>3</td><td><b>George Russell</b></td><td>Mercedes</td><td>294</td></tr>
+<tr><td>4</td><td><b>Lando Norris</b></td><td>McLaren</td><td>284</td></tr>
 <tr><td>5</td><td><b>Lewis Hamilton</b></td><td>Ferrari</td><td>283</td></tr>
 <tr><td>6</td><td><b>Charles Leclerc</b></td><td>Ferrari</td><td>262</td></tr>
 <tr><td>7</td><td><b>Oscar Piastri</b></td><td>McLaren</td><td>200</td></tr>
@@ -54,11 +54,12 @@ footer{color:#727b8c;font-size:11px;text-align:center;padding:26px 8px 0;border-
 <tr><td>22</td><td><b>Lance Stroll</b></td><td>Aston Martin</td><td>0</td></tr>
 <tr><td>23</td><td><b>Valtteri Bottas</b></td><td>Cadillac</td><td>0</td></tr>
 <tr><td>24</td><td><b>Sergio Perez</b></td><td>Cadillac</td><td>0</td></tr>
+<tr><td>25</td><td><b>Rafael Camara</b></td><td>Haas F1 Team</td><td>0</td></tr>
 </tbody></table></div></section>
 <section class="panel" id="teams"><div class="table-wrap"><table><thead><tr><th>ПОЗ.</th><th>КОМАНДА</th><th>ОЧКИ</th></tr></thead><tbody>
 <tr><td>1</td><td><span class="team"><i class="stripe" style="--c:#00d2be"></i><b>Mercedes</b></span></td><td>734</td></tr>
 <tr><td>2</td><td><span class="team"><i class="stripe" style="--c:#e8002d"></i><b>Ferrari</b></span></td><td>545</td></tr>
-<tr><td>3</td><td><span class="team"><i class="stripe" style="--c:#ff8000"></i><b>McLaren</b></span></td><td>486</td></tr>
+<tr><td>3</td><td><span class="team"><i class="stripe" style="--c:#ff8000"></i><b>McLaren</b></span></td><td>484</td></tr>
 <tr><td>4</td><td><span class="team"><i class="stripe" style="--c:#3671c6"></i><b>Red Bull Racing</b></span></td><td>485</td></tr>
 <tr><td>5</td><td><span class="team"><i class="stripe" style="--c:#6692ff"></i><b>Racing Bulls</b></span></td><td>116</td></tr>
 <tr><td>6</td><td><span class="team"><i class="stripe" style="--c:#0093cc"></i><b>Alpine</b></span></td><td>89</td></tr>
@@ -68,7 +69,7 @@ footer{color:#727b8c;font-size:11px;text-align:center;padding:26px 8px 0;border-
 <tr><td>10</td><td><span class="team"><i class="stripe" style="--c:#00665e"></i><b>Aston Martin</b></span></td><td>7</td></tr>
 <tr><td>11</td><td><span class="team"><i class="stripe" style="--c:#aaa"></i><b>Cadillac</b></span></td><td>0</td></tr>
 </tbody></table></div></section>
-<p class="note">Результаты сверены с опубликованными итоговыми таблицами Formula1.com после финала сезона. Очки приведены в соответствии с таблицами сайта на момент подготовки обновления.</p>
+<p class="note">Итоговые цифры после штрафа Ландо Норриса на Гран-при Абу-Даби. Результаты могут корректироваться при последующих официальных пересмотрах.</p>
 <div class="source"><a href="https://www.formula1.com/en/results/2026/drivers" target="_blank" rel="noopener">Источник: пилоты ↗</a><a href="https://www.formula1.com/en/results/2026/team" target="_blank" rel="noopener">Источник: команды ↗</a></div>
 </main><footer>F1 HUB — независимый фанатский проект. Не связан с Formula 1®, FIA или командами.</footer></div>
 <script>
