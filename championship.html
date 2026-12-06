@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<title>Чемпионат 2026 — F1 HUB</title>
+<style>
+:root{--bg:#090b10;--panel:#141821;--panel2:#1b202b;--red:#e10600;--muted:#9ba3b4;--line:#282e3a;--white:#f7f8fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.shell{max-width:1120px;margin:auto;padding:0 18px 50px}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:25px;font-weight:1000;letter-spacing:-1.5px}.brand span{color:var(--red)}.season{background:#251313;color:#ff6b66;border:1px solid #5b211f;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:900}
+main{padding-top:25px}.back{display:inline-block;color:#ff716b;font-weight:800;margin-bottom:18px}.eyebrow{color:#ff625d;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.hero{background:linear-gradient(115deg,#1c202b 0%,#11151d 58%,#280e0e 100%);border:1px solid #303543;border-radius:20px;padding:24px;margin-bottom:18px}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.04;letter-spacing:-2px;margin:9px 0}.lead{color:#b4bac7;margin:0}
+.champs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.champ{background:#0d1119;border:1px solid var(--line);border-radius:13px;padding:14px}.champ small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.champ b{font-size:20px}.champ strong{display:block;color:#ff6b66;font-size:13px;margin-top:3px}
+.tabs{display:flex;gap:8px;margin:18px 0 12px}.tabs button{border:1px solid var(--line);background:var(--panel);color:#c5cad4;padding:10px 16px;border-radius:999px;font-weight:850}.tabs button.active{background:var(--red);border-color:var(--red);color:white}
+.panel{display:none}.panel.active{display:block}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:1px;padding:12px 11px;background:#10141c}td{padding:12px 11px;border-top:1px solid var(--line)}td:first-child{color:#ff6964;font-weight:900;width:55px}td:last-child,th:last-child{text-align:right;font-weight:900}.team{display:flex;align-items:center;gap:9px}.stripe{width:4px;height:24px;border-radius:5px;background:var(--c)}
+.note{color:var(--muted);font-size:11px;line-height:1.5;margin:12px 2px}.source{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12px;color:#ff7973}
+footer{color:#727b8c;font-size:11px;text-align:center;padding:26px 8px 0;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:600px){.shell{padding:0 14px 35px}.hero{padding:19px}.champs{gap:8px}.champ b{font-size:17px}.tabs button{flex:1;padding:10px 8px;font-size:13px}table{font-size:12px}td,th{padding:10px 8px}}
+</style>
+</head>
+<body><div class="shell">
+<header><a class="brand" href="index.html">F1 <span>HUB</span></a><div class="season">SEASON 2026</div></header>
+<main>
+<a class="back" href="index.html">← На главную</a>
+<section class="hero"><div class="eyebrow">2026 world championship · final</div><h1>Чемпионат <span style="color:var(--red)">2026</span></h1><p class="lead">Итоговые таблицы после Гран-при Абу-Даби — заключительного этапа сезона.</p>
+<div class="champs"><div class="champ"><small>Чемпион мира</small><b>Kimi Antonelli</b><strong>442 очка · Mercedes</strong></div><div class="champ"><small>Кубок конструкторов</small><b>Mercedes</b><strong>734 очка</strong></div></div></section>
+<div class="tabs"><button class="active" data-tab="drivers">Пилоты</button><button data-tab="teams">Команды</button></div>
+<section class="panel active" id="drivers"><div class="table-wrap"><table><thead><tr><th>ПОЗ.</th><th>ПИЛОТ</th><th>КОМАНДА</th><th>ОЧКИ</th></tr></thead><tbody>
+<tr><td>1</td><td><b>Kimi Antonelli</b></td><td>Mercedes</td><td>442</td></tr>
+<tr><td>2</td><td><b>Max Verstappen</b></td><td>Red Bull Racing</td><td>341</td></tr>
+<tr><td>3</td><td><b>George Russell</b></td><td>Mercedes</td><td>292</td></tr>
+<tr><td>4</td><td><b>Lando Norris</b></td><td>McLaren</td><td>286</td></tr>
+<tr><td>5</td><td><b>Lewis Hamilton</b></td><td>Ferrari</td><td>283</td></tr>
+<tr><td>6</td><td><b>Charles Leclerc</b></td><td>Ferrari</td><td>262</td></tr>
+<tr><td>7</td><td><b>Oscar Piastri</b></td><td>McLaren</td><td>200</td></tr>
+<tr><td>8</td><td><b>Isack Hadjar</b></td><td>Red Bull Racing</td><td>130</td></tr>
+<tr><td>9</td><td><b>Liam Lawson</b></td><td>Racing Bulls</td><td>91</td></tr>
+<tr><td>10</td><td><b>Pierre Gasly</b></td><td>Alpine</td><td>54</td></tr>
+<tr><td>11</td><td><b>Arvid Lindblad</b></td><td>Racing Bulls</td><td>38</td></tr>
+<tr><td>12</td><td><b>Franco Colapinto</b></td><td>Alpine</td><td>35</td></tr>
+<tr><td>13</td><td><b>Oliver Bearman</b></td><td>Haas F1 Team</td><td>24</td></tr>
+<tr><td>14</td><td><b>Gabriel Bortoleto</b></td><td>Audi</td><td>15</td></tr>
+<tr><td>15</td><td><b>Nico Hulkenberg</b></td><td>Audi</td><td>14</td></tr>
+<tr><td>16</td><td><b>Carlos Sainz</b></td><td>Williams</td><td>11</td></tr>
+<tr><td>17</td><td><b>Esteban Ocon</b></td><td>Haas F1 Team</td><td>7</td></tr>
+<tr><td>18</td><td><b>Fernando Alonso</b></td><td>Aston Martin</td><td>7</td></tr>
+<tr><td>19</td><td><b>Alexander Albon</b></td><td>Williams</td><td>5</td></tr>
+<tr><td>20</td><td><b>Yuki Tsunoda</b></td><td>Racing Bulls</td><td>1</td></tr>
+<tr><td>21</td><td><b>Ryo Hirakawa</b></td><td>Haas F1 Team</td><td>1</td></tr>
+<tr><td>22</td><td><b>Lance Stroll</b></td><td>Aston Martin</td><td>0</td></tr>
+<tr><td>23</td><td><b>Valtteri Bottas</b></td><td>Cadillac</td><td>0</td></tr>
+<tr><td>24</td><td><b>Sergio Perez</b></td><td>Cadillac</td><td>0</td></tr>
+</tbody></table></div></section>
+<section class="panel" id="teams"><div class="table-wrap"><table><thead><tr><th>ПОЗ.</th><th>КОМАНДА</th><th>ОЧКИ</th></tr></thead><tbody>
+<tr><td>1</td><td><span class="team"><i class="stripe" style="--c:#00d2be"></i><b>Mercedes</b></span></td><td>734</td></tr>
+<tr><td>2</td><td><span class="team"><i class="stripe" style="--c:#e8002d"></i><b>Ferrari</b></span></td><td>545</td></tr>
+<tr><td>3</td><td><span class="team"><i class="stripe" style="--c:#ff8000"></i><b>McLaren</b></span></td><td>486</td></tr>
+<tr><td>4</td><td><span class="team"><i class="stripe" style="--c:#3671c6"></i><b>Red Bull Racing</b></span></td><td>485</td></tr>
+<tr><td>5</td><td><span class="team"><i class="stripe" style="--c:#6692ff"></i><b>Racing Bulls</b></span></td><td>116</td></tr>
+<tr><td>6</td><td><span class="team"><i class="stripe" style="--c:#0093cc"></i><b>Alpine</b></span></td><td>89</td></tr>
+<tr><td>7</td><td><span class="team"><i class="stripe" style="--c:#b6babd"></i><b>Haas F1 Team</b></span></td><td>32</td></tr>
+<tr><td>8</td><td><span class="team"><i class="stripe" style="--c:#bb1e10"></i><b>Audi</b></span></td><td>29</td></tr>
+<tr><td>9</td><td><span class="team"><i class="stripe" style="--c:#64c4ff"></i><b>Williams</b></span></td><td>16</td></tr>
+<tr><td>10</td><td><span class="team"><i class="stripe" style="--c:#00665e"></i><b>Aston Martin</b></span></td><td>7</td></tr>
+<tr><td>11</td><td><span class="team"><i class="stripe" style="--c:#aaa"></i><b>Cadillac</b></span></td><td>0</td></tr>
+</tbody></table></div></section>
+<p class="note">Результаты сверены с опубликованными итоговыми таблицами Formula1.com после финала сезона. Очки приведены в соответствии с таблицами сайта на момент подготовки обновления.</p>
+<div class="source"><a href="https://www.formula1.com/en/results/2026/drivers" target="_blank" rel="noopener">Источник: пилоты ↗</a><a href="https://www.formula1.com/en/results/2026/team" target="_blank" rel="noopener">Источник: команды ↗</a></div>
+</main><footer>F1 HUB — независимый фанатский проект. Не связан с Formula 1®, FIA или командами.</footer></div>
+<script>
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));}));
+</script></body></html>
