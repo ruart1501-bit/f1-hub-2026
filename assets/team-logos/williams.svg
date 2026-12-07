@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-labelledby="title desc">
+<title id="title">Williams</title><desc id="desc">Original F1 HUB team emblem for Williams</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#151b25"/><stop offset="1" stop-color="#080b10"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0082fa"/><stop offset="1" stop-color="#d9eaff"/></linearGradient></defs>
+<rect x="5" y="5" width="350" height="210" rx="26" fill="url(#g)" stroke="#0082fa" stroke-width="5"/>
+<path d="M24 28h312M24 192h312" stroke="#0082fa" stroke-opacity=".45" stroke-width="2"/>
+<path d="M38 160 95 48h170l57 112-27 17H65z" fill="#0082fa" opacity=".13"/>
+<path d="M65 151 113 55h134l48 96-28 15H93z" fill="none" stroke="url(#a)" stroke-width="5" stroke-linejoin="round"/>
+<text x="180" y="132" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="900" letter-spacing="-3" fill="url(#a)">W</text>
+<text x="180" y="183" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="800" letter-spacing="2" fill="#f4f6fa">WILLIAMS</text>
+</svg>
