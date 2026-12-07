@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-labelledby="title desc">
+<title id="title">Visa Cash App RB</title><desc id="desc">Original F1 HUB team emblem for Visa Cash App RB</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#151b25"/><stop offset="1" stop-color="#080b10"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#244b9b"/><stop offset="1" stop-color="#e6003d"/></linearGradient></defs>
+<rect x="5" y="5" width="350" height="210" rx="26" fill="url(#g)" stroke="#244b9b" stroke-width="5"/>
+<path d="M24 28h312M24 192h312" stroke="#244b9b" stroke-opacity=".45" stroke-width="2"/>
+<path d="M38 160 95 48h170l57 112-27 17H65z" fill="#244b9b" opacity=".13"/>
+<path d="M65 151 113 55h134l48 96-28 15H93z" fill="none" stroke="url(#a)" stroke-width="5" stroke-linejoin="round"/>
+<text x="180" y="132" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="53" font-weight="900" letter-spacing="-3" fill="url(#a)">VCB</text>
+<text x="180" y="183" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="800" letter-spacing="2" fill="#f4f6fa">VISA CASH APP RB</text>
+</svg>
